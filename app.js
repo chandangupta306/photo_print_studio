@@ -1,8 +1,6 @@
 import {layoutPassportRows} from './passport-layout.js';
 import {shareCanvas} from './pwa.js';
 
-const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
-const M='https://storage.googleapis.com/mediapipe-models/';
 const $=id=>document.getElementById(id), say=t=>$('msg').textContent=t;
 const cv=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
 const W=826,H=1062,PREVIEW_W=413,PREVIEW_H=531,PAGE_W=4960,PAGE_H=7016,DPI=600;
@@ -17,11 +15,11 @@ function createCustomer(){return {id:nextCustomerId++,...defaultSettings,photo:n
 
 function loadAI(){
   return ai ||= (async()=>{
-    const {FilesetResolver,FaceDetector,ImageSegmenter}=await import(V+'/vision_bundle.mjs');
-    const fs=await FilesetResolver.forVisionTasks(V+'/wasm');
+    const {FilesetResolver,FaceDetector,ImageSegmenter}=await import('./mediapipe/vision_bundle.mjs');
+    const fs=await FilesetResolver.forVisionTasks('./mediapipe/wasm');
     return {
-      det:await FaceDetector.createFromOptions(fs,{baseOptions:{modelAssetPath:M+'face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite'},runningMode:'IMAGE'}),
-      seg:await ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetPath:M+'image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite'},runningMode:'IMAGE',outputConfidenceMasks:true,outputCategoryMask:false})
+      det:await FaceDetector.createFromOptions(fs,{baseOptions:{modelAssetPath:'./models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite'},runningMode:'IMAGE'}),
+      seg:await ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetPath:'./models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite'},runningMode:'IMAGE',outputConfidenceMasks:true,outputCategoryMask:false})
     };
   })().catch(e=>{ai=null;throw e});
 }

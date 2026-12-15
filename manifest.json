@@ -1,0 +1,26 @@
+{
+  "name": "Passport Photo & Aadhaar Print Studio",
+  "short_name": "Photo Print Studio",
+  "description": "Create passport photos, ID cards, and A4 document prints.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e9eef0",
+  "theme_color": "#14333b",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

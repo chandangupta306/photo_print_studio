@@ -1,0 +1,270 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14333b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Photo Print Studio">
+<title>Passport Photo Studio</title><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}html,body{width:100%;min-height:100%;overflow-x:clip}body{margin:0;padding:0;font:15px/1.4 system-ui,sans-serif;background:#e9eef0;color:#14333b}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 18px;background:#14333b;color:#fff;border-bottom:5px solid #f2b705}
+h1{font-size:20px;margin:0}main{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:18px;padding:18px;max-width:1150px;margin:auto}main>div{min-width:0}
+[hidden]{display:none!important}
+header nav{display:flex;gap:6px;flex:1;justify-content:center;min-width:0}
+button{min-height:44px;touch-action:manipulation}
+button.tab{min-width:0;border:1px solid #ffffff80;border-radius:6px;padding:9px 12px;background:transparent;color:#fff;font:600 14px system-ui;cursor:pointer}
+button.tab.active{background:#f2b705;border-color:#f2b705;color:#14333b}
+button.reset-action{border:1px solid #f2b705;border-radius:6px;padding:9px 12px;background:#f2b705;color:#14333b;font:700 14px system-ui;white-space:nowrap;cursor:pointer}
+button.install-action{border:1px solid #f2b705;border-radius:6px;padding:8px 12px;background:#f2b705;color:#14333b;font:700 13px system-ui;cursor:pointer}
+section{background:#fff;border-radius:8px;padding:14px;margin-bottom:12px}
+#drop{display:block;border:2px dashed #14333b;border-radius:8px;padding:20px;text-align:center;cursor:pointer;background:#fff;margin-bottom:12px}
+#drop.over{background:#fff3c4}#file{position:absolute;opacity:0;width:1px}#drop:focus-within{outline:3px solid #f2b705}
+#cardDrop{display:block;border:2px dashed #14333b;border-radius:8px;padding:16px;text-align:center;cursor:pointer;background:#fff;margin:12px 0}
+#cardDrop.over{background:#fff3c4}
+label.r{display:block;margin:8px 0}input[type=range],select{width:100%}
+select{min-height:44px}
+.sw{width:44px;height:44px;border-radius:50%;border:1px solid #888;margin-right:6px;cursor:pointer;vertical-align:middle}.sw.on{outline:3px solid #f2b705}
+.customer-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+.customer-entry{display:flex;gap:4px;min-width:0}
+button.customer-tab{flex:1;min-width:0;padding:8px 5px;border:1px solid #9aa8ad;border-radius:6px;background:#edf2f3;color:#14333b;font:600 13px system-ui;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+button.customer-tab[aria-selected=true]{border-color:#14333b;background:#14333b;color:#fff}
+button.customer-remove{width:44px;flex:none;border:0;border-radius:6px;background:#f4d8d8;color:#8b1e1e;font:700 20px system-ui;cursor:pointer}
+button.b{width:100%;padding:12px;margin-bottom:8px;border:0;border-radius:6px;background:#14333b;color:#fff;font:600 15px system-ui;cursor:pointer}
+button.p{background:#f2b705;color:#14333b}button:disabled{opacity:.4;cursor:default}
+button.small{padding:8px;font-size:13px}
+.controls{display:flex;gap:8px;min-width:0}.controls button{flex:1;min-width:0}
+.presets button{padding:10px 4px;font-size:12px}
+.value{font-weight:600;float:right}
+#single{display:block;width:165px;margin:0 auto;border:1px solid #000}#sheet{display:block;width:100%;max-width:560px;margin:auto;box-shadow:0 2px 14px #0003}
+#cardEditor{display:block;width:100%;height:auto;max-width:720px;margin:auto;border:1px solid #9aa8ad;touch-action:none}
+#cardSheet{display:block;width:100%;max-width:560px;margin:auto;background:#fff;box-shadow:0 2px 14px #0003}
+.card-previews{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card-preview{width:100%;border:1px solid #bcc6ca;background:#f4f6f7}
+.rotation-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}
+.rotation-grid button{padding:7px 3px;font-size:11px;line-height:1.2}
+.rotation-title{display:block;margin-top:5px;font-weight:600}
+.slot-button{background:#385d67}
+.slot-button.active{background:#f2b705;color:#14333b}
+.mode-button.active{outline:3px solid #f2b705}
+.upload-row{display:flex;gap:8px}.upload-row button{flex:1}
+.sr-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#documentPreview{display:block;width:100%;height:auto;max-width:560px;margin:auto;background:#fff;box-shadow:0 2px 14px #0003}
+#documentDrop{display:block;border:2px dashed #14333b;border-radius:8px;padding:18px;text-align:center;cursor:pointer;background:#fff;margin:12px 0}
+#documentDrop.over{background:#fff3c4}
+.rotate-controls button,.fit-controls button{flex:1}
+.page-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.page-controls button{width:auto}
+#msg{min-height:22px;font-weight:600;margin-bottom:8px}#print{display:none}
+#printPages{display:none}
+dialog{max-width:min(92vw,420px);border:0;border-radius:12px;padding:20px;color:#14333b;box-shadow:0 8px 36px #0005}dialog::backdrop{background:#10272dcc}dialog button{width:100%;padding:10px;border:0;border-radius:6px;background:#14333b;color:#fff;font:600 15px system-ui}
+@media(max-width:767px){
+ header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+ h1{font-size:clamp(15px,4.4vw,20px)}
+ header nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;order:0}
+ button.tab{padding:7px 4px;font-size:clamp(10px,2.8vw,13px);line-height:1.15;white-space:normal;overflow-wrap:anywhere}
+ button.install-action{grid-column:2;grid-row:1;padding:7px 9px;font-size:12px}
+ button.reset-action{grid-column:1;grid-row:3;padding:7px 8px;font-size:12px;white-space:normal}
+ #net{grid-column:2;grid-row:3;font-size:11px;text-align:right}
+ main{grid-template-columns:minmax(0,1fr);gap:10px;padding:10px}
+ section{padding:12px}
+ .controls{flex-wrap:wrap;align-items:stretch}
+ .controls button{flex:1 1 calc(50% - 8px);white-space:normal;overflow-wrap:anywhere}
+ .upload-row{flex-wrap:wrap}.upload-row button{min-width:0}
+ .rotation-grid button{min-height:48px;padding:7px 4px}
+ .top-position-controls button{flex:1 1 calc(50% - 8px)}
+ .card-previews{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #single,#sheet,#cardSheet,#documentPreview,#cardEditor{width:100%;height:auto}
+ input[type=range]{min-height:44px}
+ label.r{overflow-wrap:anywhere}
+}
+@page{size:A4 portrait;margin:0mm !important}
+@media print{html,body{width:210mm;height:297mm;margin:0;padding:0;background:#fff}header,main{display:none}#print{display:block;width:210mm;height:297mm;margin:0;padding:0;object-fit:fill}body.document-print #print{display:none}body.document-print #printPages{display:block}.print-page{display:block;width:210mm;height:297mm;margin:0;padding:0;object-fit:fill;page-break-after:always;break-after:page}.print-page:last-child{page-break-after:auto;break-after:auto}}
+</style></head><body>
+<header><h1 id="appTitle">Passport Photo Studio</h1><nav aria-label="Print tools">
+<button class="tab active" id="passportTab" type="button" aria-selected="true">Passport Photo Studio</button>
+<button class="tab" id="aadhaarTab" type="button" aria-selected="false">Aadhaar / ID Card Print</button>
+<button class="tab" id="documentTab" type="button" aria-selected="false">Document / Page Print (Auto A4)</button>
+</nav><button class="install-action" id="installApp" type="button" hidden>Install App on Phone</button><button class="reset-action" id="resetCustomer" type="button" title="Clear photos and settings from all three tools">New Customer / Reset All</button><span id="net">Saving for offline use…</span></header>
+<main id="passportView"><div>
+<label id="drop"><input type="file" id="file" accept="image/jpeg,image/png,image/webp"><b>Drop customer photo here</b><br>or tap to choose from gallery (JPG, PNG, WEBP)</label>
+<button class="b small" id="capturePhoto" type="button">Use Camera</button><input class="sr-file" id="cameraFile" type="file" accept="image/jpeg,image/png,image/webp" capture="environment">
+<section><b>Background for selected customer</b><div id="sws" style="margin-top:8px"></div><label class="r">Custom colour <input type="color" id="color" value="#ffffff"></label></section>
+<section><b>Crop for selected customer</b>
+<label class="r">Zoom<input type="range" id="zoom" min="70" max="140" value="100"></label>
+<label class="r">Move left / right<input type="range" id="mx" min="-30" max="30" value="0"></label>
+<label class="r">Move up / down<input type="range" id="my" min="-30" max="30" value="0"></label></section>
+<section><b>Auto Studio HD Enhance for selected customer</b>
+<label class="r"><input type="checkbox" id="hd" checked> <span id="hdStatus">Auto HD Enhance: ON</span></label>
+<button class="b p small" id="magic" type="button">1-Click Magic Clean</button>
+<label class="r">Sharpness / Clarity<input type="range" id="sha" min="0" max="100" value="35"></label>
+<label class="r">Brightness<input type="range" id="bri" min="-30" max="30" value="0"></label>
+<label class="r">Contrast<input type="range" id="con" min="-25" max="35" value="0"></label></section>
+<section><b>Customers on this A4 sheet</b>
+<div id="customerTabs" class="customer-tabs" role="tablist" aria-label="Select a customer to edit"></div>
+<strong id="activeCustomerLabel">No customer selected</strong>
+<button class="b p" id="addCustomer" type="button">+ Add Another Customer</button>
+<small>Up to 5 customers. Each has independent crop, background, enhancement, and copy count.</small></section>
+<section><b>Copies for selected customer</b>
+<label class="r">Number of Copies <span class="value"><output id="copiesValue">6</output></span>
+<input type="range" id="copies" min="1" max="12" step="1" value="6"></label></section>
+<section><b>Sheet Position &amp; Spacing</b>
+<label class="r">Vertical Position (Top Margin) <span class="value"><output id="topValue">3</output> mm</span>
+<input type="range" id="top" min="0" max="250" step="1" value="3"></label>
+<div class="controls"><button class="b small" id="up" type="button">▲ Move Up</button><button class="b small" id="down" type="button">▼ Move Down</button></div>
+<button class="b small" id="resetTop" type="button">Reset to Top</button>
+<label class="r">Photo Gap / Spacing <span class="value"><output id="gapValue">1</output> mm</span>
+<input type="range" id="gap" min="1" max="8" step="0.5" value="1"></label>
+<small>At wider gaps, each customer row scales to fit the A4 page width.</small></section>
+<section><b>Photo Border Thickness</b>
+<div class="controls"><button class="b" id="borderDown" type="button" aria-label="Thinner photo border">− Thinner</button><button class="b" id="borderUp" type="button" aria-label="Thicker photo border">+ Thicker</button></div>
+<label class="r">Border Width <span class="value"><output id="borderValue">36px / 1.52mm</output></span>
+<input type="range" id="borderWidth" min="0" max="25" step="1" value="6"></label>
+<div class="controls presets" aria-label="Border width presets">
+<button class="b small borderPreset" type="button" data-width="0">None<br>0px</button>
+<button class="b small borderPreset" type="button" data-width="3">Thin<br>18px</button>
+<button class="b small borderPreset" type="button" data-width="6">Medium<br>36px</button>
+<button class="b small borderPreset" type="button" data-width="12">Thick<br>72px</button>
+</div>
+<label class="r">Border Colour <input type="color" id="borderColor" value="#000000"></label></section>
+<section><label>Photo size<select id="lay"><option value="6">Passport size (3.2 × 4.11 cm)</option><option value="5">Exact size (3.5 × 4.5 cm)</option></select></label></section>
+</div><div>
+<div id="msg" role="status">Choose a photo to start.</div>
+<section><canvas id="single" width="826" height="1062"></canvas></section>
+<button class="b p" id="bp" disabled>Print Now</button>
+<button class="b" id="ba" disabled>Download A4 sheet (PNG)</button>
+<button class="b" id="sharePassport" type="button" disabled>Share A4 Image</button>
+<button class="b" id="bs" disabled>Download single photo</button>
+<canvas id="sheet" width="4960" height="7016"></canvas>
+</div></main>
+<main id="aadhaarView" hidden>
+<div>
+<section><b>Upload Aadhaar / ID card images</b>
+<p>Images are processed on this device and are never uploaded. Select a side, then paste with Ctrl+V or drop an image into the preview.</p>
+<div class="controls">
+<button class="b small slot-button active" id="frontSlot" type="button">Front</button>
+<button class="b small slot-button" id="backSlot" type="button">Back</button>
+</div>
+<div class="upload-row">
+<button class="b small" id="chooseFront" type="button">Choose Front Photo</button>
+<button class="b small" id="chooseBack" type="button">Choose Back Photo</button>
+</div>
+<button class="b small" id="captureCard" type="button">Use Camera for Selected Side</button><input class="sr-file" id="cardCameraFile" type="file" accept="image/jpeg,image/png,image/webp" capture="environment">
+<button class="b small" id="chooseFull" type="button">Upload Full-Page e-Aadhaar / Card Photo</button>
+<input class="sr-file" id="frontFile" type="file" accept="image/jpeg,image/png,image/webp">
+<input class="sr-file" id="backFile" type="file" accept="image/jpeg,image/png,image/webp">
+<input class="sr-file" id="fullFile" type="file" accept="image/jpeg,image/png,image/webp">
+<label id="cardDrop"><input class="sr-file" id="activeFile" type="file" accept="image/jpeg,image/png,image/webp"><b>Drop image for selected side here</b><br>or tap to choose · Ctrl+V to paste</label>
+<div class="card-previews">
+<div><b>Front</b><canvas class="card-preview" id="frontPreview" width="404" height="255"></canvas><small id="frontStatus">Not loaded</small>
+<div class="rotation-grid" aria-label="Front rotation controls">
+<button class="b card-rotate" type="button" data-side="front" data-transform="left">↶ Rotate 90° Left</button>
+<button class="b card-rotate" type="button" data-side="front" data-transform="right">↷ Rotate 90° Right</button>
+<button class="b card-rotate" type="button" data-side="front" data-transform="flip180">↻ Flip 180° (Upside Down Fix)</button>
+<button class="b card-rotate" type="button" data-side="front" data-transform="mirror">↔ Mirror / Flip Horizontal</button>
+</div></div>
+<div><b>Back</b><canvas class="card-preview" id="backPreview" width="404" height="255"></canvas><small id="backStatus">Not loaded</small>
+<div class="rotation-grid" aria-label="Back rotation controls">
+<button class="b card-rotate" type="button" data-side="back" data-transform="left">↶ Rotate 90° Left</button>
+<button class="b card-rotate" type="button" data-side="back" data-transform="right">↷ Rotate 90° Right</button>
+<button class="b card-rotate" type="button" data-side="back" data-transform="flip180">↻ Flip 180° (Upside Down Fix)</button>
+<button class="b card-rotate" type="button" data-side="back" data-transform="mirror">↔ Mirror / Flip Horizontal</button>
+</div></div>
+</div></section>
+<section><b>Card boundary adjuster</b>
+<p id="editorHint">Upload a side. Drag the four corner handles to line up with the card edges.</p>
+<b class="rotation-title">Rotate selected side: <span id="activeRotateSide">Front</span></b>
+<div class="rotation-grid" aria-label="Selected side rotation controls">
+<button class="b card-rotate" type="button" data-side="active" data-transform="left">↶ Rotate 90° Left</button>
+<button class="b card-rotate" type="button" data-side="active" data-transform="right">↷ Rotate 90° Right</button>
+<button class="b card-rotate" type="button" data-side="active" data-transform="flip180">↻ Flip 180° (Upside Down Fix)</button>
+<button class="b card-rotate" type="button" data-side="active" data-transform="mirror">↔ Mirror / Flip Horizontal</button>
+</div>
+<div class="controls"><button class="b p" id="applyCrop" type="button" disabled>Apply Crop &amp; Straighten</button><button class="b small" id="resetCorners" type="button" disabled>Reset Corners</button></div>
+<button class="b small" id="redetect" type="button" disabled>Auto-detect Card Edges</button>
+<canvas id="cardEditor" width="720" height="480" aria-label="Drag the four card corner handles"></canvas>
+</section>
+<section><b>HD Document Enhancement</b>
+<div class="controls">
+<button class="b small mode-button" type="button" data-mode="original">Original Color Enhanced</button>
+<button class="b small mode-button active" type="button" data-mode="crystal">Crystal Clear Color</button>
+<button class="b small mode-button" type="button" data-mode="bw">High-Contrast B&amp;W</button>
+</div>
+<label class="r">Brightness<input type="range" id="docBrightness" min="-40" max="40" value="0"></label>
+<label class="r">Contrast<input type="range" id="docContrast" min="-40" max="60" value="12"></label>
+</section>
+<section><b>A4 Sheet Layout</b>
+<label class="r">Card arrangement
+<select id="cardLayout"><option value="side">Side-by-Side (Front | Back)</option><option value="stacked">Stacked (Front above Back)</option></select></label>
+<label class="r">Vertical Position (Top Margin) <span class="value"><output id="cardTopValue">3</output> mm</span>
+<input type="range" id="cardTop" min="0" max="250" step="1" value="3"></label>
+<div class="controls"><button class="b small" id="cardUp" type="button">▲ Up</button><button class="b small" id="cardDown" type="button">▼ Down</button></div>
+<label class="r">Cutting Border Thickness <span class="value"><output id="cardBorderValue">12px / 0.51mm</output></span>
+<input type="range" id="cardBorder" min="0" max="40" step="1" value="12"></label>
+</section>
+</div>
+<div>
+<div id="cardMsg" role="status">Choose Front and Back photos, or upload a full-page image.</div>
+<section><b>A4 print preview · 600 DPI</b><canvas id="cardSheet" width="4960" height="7016"></canvas></section>
+<button class="b p" id="printCards" type="button" disabled>Print Aadhaar A4 Now</button>
+<button class="b" id="downloadCards" type="button" disabled>Download A4 PNG</button>
+<button class="b" id="shareCards" type="button" disabled>Share A4 Image</button>
+</div>
+</main>
+<main id="documentView" hidden>
+<div>
+<section><b>Upload document page images</b>
+<p>Choose multiple JPG, PNG, or WEBP pages, drop them here, or paste from WhatsApp Web with Ctrl+V. Images stay on this device.</p>
+<button class="b p" id="chooseDocuments" type="button">Choose Image Page(s)</button>
+<button class="b" id="captureDocument" type="button">Use Camera</button><input class="sr-file" id="documentCameraFile" type="file" accept="image/jpeg,image/png,image/webp" capture="environment">
+<input class="sr-file" id="documentFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+<label id="documentDrop"><b>Drop one or more page images here</b><br>or tap to choose · Ctrl+V to paste</label>
+<div class="page-controls">
+<button class="b small" id="previousPage" type="button" aria-label="Previous page">◀</button>
+<strong id="pageCount">No pages loaded</strong>
+<button class="b small" id="nextPage" type="button" aria-label="Next page">▶</button>
+</div>
+<button class="b small" id="removePage" type="button" disabled>Remove Current Page</button>
+</section>
+<section><b>Page Fit &amp; Orientation</b>
+<div class="controls fit-controls">
+<button class="b small mode-button active" id="smartFit" type="button">Smart Fit</button>
+<button class="b small mode-button" id="coverFit" type="button">Fill / Cover A4</button>
+</div>
+<label class="r">Margin / Scale <span class="value"><output id="pageScaleValue">100%</output></span>
+<input type="range" id="pageScale" min="80" max="110" step="1" value="100"></label>
+<label class="r">Vertical Position (Top Margin) <span class="value"><output id="documentTopValue">3 mm</output></span>
+<input type="range" id="documentTop" min="0" max="250" step="1" value="3"></label>
+<div class="controls top-position-controls">
+<button class="b small" id="moveDocumentUp" type="button">▲ Move Up</button>
+<button class="b small" id="moveDocumentDown" type="button">▼ Move Down</button>
+<button class="b small" id="documentTopZero" type="button">Top (0mm)</button>
+<button class="b small" id="documentTopCenter" type="button">Center</button>
+</div>
+<label class="r">Rotate current page</label>
+<div class="controls rotate-controls">
+<button class="b small rotation-button active" type="button" data-rotation="0">0°</button>
+<button class="b small rotation-button" type="button" data-rotation="90">90°</button>
+<button class="b small rotation-button" type="button" data-rotation="180">180°</button>
+<button class="b small rotation-button" type="button" data-rotation="270">270°</button>
+</div>
+</section>
+<section><b>Document Cleanup</b>
+<div class="controls">
+<button class="b small mode-button active" id="autoClean" type="button" data-enhancement="auto">Auto Clean Document</button>
+<button class="b small mode-button" id="bwClean" type="button" data-enhancement="bw">Crisp Black &amp; White</button>
+<button class="b small mode-button" id="naturalColor" type="button" data-enhancement="natural">Natural Color</button>
+</div>
+<label class="r">Brightness<input type="range" id="documentBrightness" min="-40" max="40" value="0"></label>
+<label class="r">Contrast<input type="range" id="documentContrast" min="-40" max="60" value="10"></label>
+<label class="r">Sharpness<input type="range" id="documentSharpness" min="0" max="100" value="45"></label>
+</section>
+</div>
+<div>
+<div id="documentMessage" role="status">Upload an image to preview its A4 fit.</div>
+<section><b>A4 preview · exports at 300 DPI</b><canvas id="documentPreview" width="1240" height="1754"></canvas></section>
+<button class="b p" id="printDocument" type="button" disabled>Print A4 Document Now</button>
+<button class="b" id="downloadDocument" type="button" disabled>Download A4 PNG</button>
+<button class="b" id="shareDocument" type="button" disabled>Share A4 Image</button>
+</div>
+</main>
+<dialog id="installHelp"><h2>Install Photo Print Studio</h2><p id="installHelpText"></p><button id="closeInstallHelp" type="button">Got it</button></dialog>
+<img id="print" alt="">
+<div id="printPages" aria-hidden="true"></div>
+<script type="module" src="pwa.js"></script><script type="module" src="app.js"></script><script type="module" src="aadhaar.js"></script><script type="module" src="document-print.js"></script></body></html>
